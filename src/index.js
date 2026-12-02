@@ -37,9 +37,11 @@ client.once(Events.ClientReady, (c) => {
   require('./loker-cron')(client); // info loker Indonesia harian jam 09:00 WIB
   require('./film-cron')(client); // info film trending + rating bagus harian jam 19:00 WIB
   require('./roblox-cron')(client); // info game Roblox hype harian jam 18:00 WIB
-  require('./vocab-cron')(client); // kuis kosa kata harian jam 07:00 WIB
+  require('./vocab-cron')(client);
+  require('./japanese-vocab').start(client); // Japanese Daily Quiz // kuis kosa kata harian jam 07:00 WIB
   require('./vocab-rekap')(client); // rekap papan skor vocab mingguan, Minggu 19:00 WIB
   require('./hadist-cron')(client); // one day one hadith — konten pagi jam 06:00 WIB
+  require('./reminder')(client);
   require('./commands/love').init(client); // panasin cache member /love pas bot nyala
 });
 
